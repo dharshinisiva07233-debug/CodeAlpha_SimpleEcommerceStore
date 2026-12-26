@@ -1,0 +1,16 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bazaar Lane</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'style.css' %}"></head><body>
+<header><a class="logo" href="/">Bazaar Lane</a><nav>
+<a href="{% url 'landing' %}">Home</a><a href="{% url 'home' %}">Shop</a>
+<a href="{% url 'cart' %}">Cart <b>{{ cart_count }}</b></a>
+{% if user.is_authenticated %}<a href="{% url 'wishlist' %}">Wishlist</a><a href="{% url 'orders' %}">Orders</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out {{ user.username }}</button></form>
+{% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Register</a>{% endif %}
+<button id="theme" class="link" aria-label="Switch light or dark">◐</button></nav></header>
+<main>{% for m in messages %}<p class="toast {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer>Free delivery over ₹999. Cash on delivery.</footer>
+<script src="{% static 'app.js' %}"></script></body></html>

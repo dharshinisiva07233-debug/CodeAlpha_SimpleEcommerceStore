@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+{% if saved %}<h1>Your wishlist</h1>{% else %}
+<section class="hero"><h1>Good things for everyday life</h1><p>Use code WELCOME10 for 10% off.</p>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Search products" aria-label="Search">
+<select name="cat" aria-label="Category"><option value="">All categories</option>{% for c in cats %}<option {% if c == cat %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sort"><option value="">Name</option><option value="low" {% if sort == "low" %}selected{% endif %}>Price: low to high</option><option value="high" {% if sort == "high" %}selected{% endif %}>Price: high to low</option></select>
+<button>Search</button></form></section>{% endif %}
+<div class="grid">{% for p in products %}
+<article><a href="{% url 'product' p.pk %}"><div class="pic">{% if p.image_url %}<img src="{{ p.image_url }}" alt="">{% else %}{{ p.emoji }}{% endif %}</div>
+<h3>{{ p.name }}</h3></a><p>₹{{ p.price }} {% if p.rating %}<small>★ {{ p.rating|floatformat:1 }}</small>{% endif %}</p>
+{% if p.stock %}<form method="post" action="{% url 'cart_update' p.pk %}">{% csrf_token %}<button>Add to cart</button></form>{% else %}<em>Sold out</em>{% endif %}</article>
+{% empty %}<p>No products here yet. <a href="/shop/">Browse all products</a></p>{% endfor %}</div>{% endblock %}

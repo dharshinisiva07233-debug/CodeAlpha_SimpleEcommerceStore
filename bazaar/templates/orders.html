@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Your orders</h1>
+{% for o in orders %}<div class="card"><h3>Order #{{ o.pk }}: {{ o.status }}</h3><small>{{ o.created|date:"d M Y, h:i A" }}</small>
+<ul>{% for i in o.items.all %}<li>{{ i.quantity }} × {{ i.product.name }} at ₹{{ i.price }}</li>{% endfor %}</ul><b>₹{{ o.total }}</b>
+{% if o.status == "Placed" %}<form method="post" action="{% url 'cancel' o.pk %}" data-confirm="Cancel this order?">{% csrf_token %}<button class="alt">Cancel order</button></form>{% endif %}</div>
+{% empty %}<p>No orders yet. <a href="/shop/">Start shopping</a></p>{% endfor %}{% endblock %}

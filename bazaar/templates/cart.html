@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h1>Your cart</h1>
+{% for r in rows %}<div class="row"><a href="{% url 'product' r.p.pk %}">{{ r.p.emoji }} {{ r.p.name }}</a>
+<form method="post" action="{% url 'cart_update' r.p.pk %}">{% csrf_token %}<input class="qty" type="number" name="qty" value="{{ r.qty }}" min="0" max="{{ r.p.stock }}" aria-label="Quantity"></form>
+<b>₹{{ r.sum }}</b><form method="post" action="{% url 'cart_update' r.p.pk %}">{% csrf_token %}<input type="hidden" name="qty" value="0"><button class="alt">Remove</button></form></div>
+{% empty %}<p>Your cart is empty. <a href="/shop/">Find something you like</a></p>{% endfor %}
+{% if rows %}<form method="post" class="box">{% csrf_token %}<input name="code" value="{{ code }}" placeholder="Coupon code"><button class="alt">Apply coupon</button></form>
+{% include "summary.html" %}<a class="btn" href="{% url 'checkout' %}">Check out</a>{% endif %}{% endblock %}

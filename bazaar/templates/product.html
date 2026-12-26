@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="detail"><div class="pic">{% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}{{ p.emoji }}{% endif %}</div>
+<div><h1>{{ p.name }}</h1><h2>₹{{ p.price }}</h2><p>{{ p.description }}</p>
+<p>{% if p.stock %}{{ p.stock }} in stock{% else %}Sold out{% endif %}{% if avg %}, rated ★ {{ avg|floatformat:1 }}{% endif %}</p>
+{% if p.stock %}<form method="post" action="{% url 'cart_update' p.pk %}">{% csrf_token %}<input type="number" name="qty" value="1" min="1" max="{{ p.stock }}" aria-label="Quantity"><button>Add to cart</button></form>{% endif %}
+<form method="post" action="{% url 'wish' p.pk %}">{% csrf_token %}<button class="alt">♡ Save or remove from wishlist</button></form></div></div>
+<h2>Reviews</h2>{% for r in reviews %}<p><b>{{ r.user }}</b> ★ {{ r.rating }}<br>{{ r.comment }}</p>{% empty %}<p>No reviews yet.</p>{% endfor %}
+{% if user.is_authenticated %}<form method="post" class="box">{% csrf_token %}<select name="rating" aria-label="Rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input name="comment" maxlength="300" placeholder="What did you think?"><button>Save review</button></form>{% endif %}
+{% if related %}<h2>You may also like</h2><p>{% for x in related %}<a class="chip" href="{% url 'product' x.pk %}">{{ x.emoji }} {{ x.name }}</a>{% endfor %}</p>{% endif %}{% endblock %}

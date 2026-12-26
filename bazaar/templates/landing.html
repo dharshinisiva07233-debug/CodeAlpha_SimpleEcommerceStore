@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Welcome to Bazaar Lane</h1><p>Electronics, fashion, home goods and books. Get 10% off with WELCOME10.</p>
+<a class="btn" href="{% url 'home' %}">Shop all products</a></section>
+<h2>Shop by category</h2><p>{% for c in cats %}<a class="chip" href="{% url 'home' %}?cat={{ c|urlencode }}">{{ c }}</a>{% endfor %}</p>
+<h2>New arrivals</h2><div class="grid">{% for p in featured %}
+<article><a href="{% url 'product' p.pk %}"><div class="pic">{% if p.image_url %}<img src="{{ p.image_url }}" alt="">{% else %}{{ p.emoji }}{% endif %}</div><h3>{{ p.name }}</h3></a><p>₹{{ p.price }}</p></article>
+{% empty %}<p>No products yet.</p>{% endfor %}</div>{% endblock %}
